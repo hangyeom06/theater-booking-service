@@ -384,23 +384,207 @@ def book():
         <html lang="ko">
         <head>
             <meta charset="utf-8">
-            <title>예매 완료</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>예매 완료 | 극장 공연 예매</title>
+            <style>
+                * {
+                    box-sizing: border-box;
+                }
+
+                body {
+                    margin: 0;
+                    background: #f5f2ed;
+                    color: #292522;
+                    font-family: "Malgun Gothic", sans-serif;
+                }
+
+                header {
+                    height: 68px;
+                    padding: 0 7%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    background: #fff;
+                    border-bottom: 1px solid #e8e1d8;
+                }
+
+                .brand {
+                    color: #482b2d;
+                    font-size: 17px;
+                    font-weight: 700;
+                    text-decoration: none;
+                }
+
+                .page-label {
+                    color: #77716b;
+                    font-size: 14px;
+                }
+
+                main {
+                    width: min(100% - 32px, 560px);
+                    margin: 72px auto 40px;
+                }
+
+                .card {
+                    padding: 42px;
+                    background: #fff;
+                    border: 1px solid #e7e0d7;
+                    border-radius: 12px;
+                    box-shadow: 0 12px 34px rgba(50, 36, 28, 0.07);
+                }
+
+                .status {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    color: #5b2630;
+                    font-size: 15px;
+                    font-weight: 700;
+                }
+
+                .check {
+                    width: 28px;
+                    height: 28px;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    background: #5b2630;
+                    color: #fff;
+                    font-size: 17px;
+                }
+
+                h1 {
+                    margin: 24px 0 8px;
+                    font-size: 27px;
+                    letter-spacing: -1px;
+                }
+
+                .description {
+                    margin: 0 0 30px;
+                    color: #77716b;
+                    line-height: 1.7;
+                }
+
+                .receipt {
+                    padding: 8px 20px;
+                    background: #faf8f5;
+                    border: 1px solid #eee8df;
+                    border-radius: 8px;
+                }
+
+                .row {
+                    min-height: 58px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 16px;
+                    border-bottom: 1px solid #e9e3db;
+                }
+
+                .row:last-child {
+                    border-bottom: 0;
+                }
+
+                .row span {
+                    color: #77716b;
+                }
+
+                .row strong {
+                    text-align: right;
+                }
+
+                .amount {
+                    color: #5b2630;
+                    font-size: 20px;
+                }
+
+                .notice {
+                    margin: 20px 0 26px;
+                    color: #77716b;
+                    font-size: 13px;
+                    line-height: 1.7;
+                }
+
+                .button {
+                    min-height: 50px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 6px;
+                    background: #5b2630;
+                    color: #fff;
+                    font-weight: 700;
+                    text-decoration: none;
+                }
+
+                .button:hover {
+                    background: #472027;
+                }
+
+                @media (max-width: 520px) {
+                    .card {
+                        padding: 30px 22px;
+                    }
+
+                    h1 {
+                        font-size: 23px;
+                    }
+                }
+            </style>
         </head>
         <body>
-            <h1>예매가 완료되었어</h1>
-            <p>예약 번호: {{ reservation_id }}</p>
-            <p>티켓 수: {{ ticket_count }}장</p>
-            <p>시연용 결제 금액: {{ total_amount }}원</p>
-            <p>실제 카드 결제는 이루어지지 않았어.</p>
-            <p><a href="{{ url_for('home') }}">공연 목록으로 돌아가기</a></p>
+            <header>
+                <a class="brand" href="{{ url_for('home') }}">극장 공연 예매</a>
+                <span class="page-label">예매 확인</span>
+            </header>
+
+            <main>
+                <section class="card">
+                    <div class="status">
+                        <span class="check">✓</span>
+                        예매 완료
+                    </div>
+
+                    <h1>예매가 완료되었습니다</h1>
+                    <p class="description">
+                        아래 예매 정보를 확인해 주세요.
+                    </p>
+
+                    <div class="receipt">
+                        <div class="row">
+                            <span>예약 번호</span>
+                            <strong>{{ reservation_id }}</strong>
+                        </div>
+                        <div class="row">
+                            <span>티켓 수</span>
+                            <strong>{{ ticket_count }}장</strong>
+                        </div>
+                        <div class="row">
+                            <span>총 예매 금액</span>
+                            <strong class="amount">
+                                {{ "{:,}".format(total_amount) }}원
+                            </strong>
+                        </div>
+                    </div>
+
+                    <p class="notice">
+                        결제는 프로젝트 시연용 기록으로 저장되었습니다.
+                        실제 카드 결제는 진행되지 않았습니다.
+                    </p>
+
+                    <a class="button" href="{{ url_for('home') }}">
+                        공연 목록으로 돌아가기
+                    </a>
+                </section>
+            </main>
         </body>
         </html>
         """,
         reservation_id=reservation_id,
         ticket_count=len(available_seats),
         total_amount=total_amount,
-    )
-
+    )   
 
 if __name__ == "__main__":
     DB_CONFIG["password"] = getpass.getpass("PostgreSQL 비밀번호: ")
